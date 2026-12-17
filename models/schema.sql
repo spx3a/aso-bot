@@ -60,3 +60,12 @@ CREATE TABLE IF NOT EXISTS role_panel_buttons (
     label TEXT NOT NULL,
     FOREIGN KEY(panel_id) REFERENCES role_panels(id)
 );
+
+-- Supabaseの公開API（anonキー）から読み書きされないようRLSを有効化。
+-- Botはテーブル所有者(postgres)で接続するためRLSの影響を受けない。
+ALTER TABLE recruitments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE participants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE user_settings ENABLE ROW LEVEL SECURITY;
+ALTER TABLE role_panels ENABLE ROW LEVEL SECURITY;
+ALTER TABLE role_panel_buttons ENABLE ROW LEVEL SECURITY;
